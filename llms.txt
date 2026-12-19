@@ -1,0 +1,66 @@
+# Nguyễn Bình (Nguyen Binh) — THCS Mỹ Phước (THCS My Phuoc)
+
+> Official personal portfolio of Nguyễn Bình (Nguyen Binh), a 13-year-old Grade 8 student (Class 8A1) at My Phuoc Secondary School (Trường THCS Mỹ Phước / THCS My Phuoc) in Ben Cat, Ho Chi Minh City (Phường Bến Cát, TP. Hồ Chí Minh), Vietnam. Student researcher, software developer, English educator, and space enthusiast.
+
+## Site Pages
+
+- [Home — Nguyễn Bình (Nguyen Binh) Portfolio](https://nguyenbill296william-debug.github.io/): Overview, impact stats, featured software builds, teaching spotlight, and press links.
+- [Projects — 7 Software & Engineering Builds](https://nguyenbill296william-debug.github.io/projects.html): Detailed case studies, screenshots, tech stacks, live demos, and GitHub links.
+- [Achievements, Teaching & 20 Verified Credentials](https://nguyenbill296william-debug.github.io/achievements.html): Teaching impact, rural community class photos, press features, timeline, and verified certificates vault.
+- [About Me — Hardware, Investing & Interests](https://nguyenbill296william-debug.github.io/about.html): ASUS V16 setup, laptop motherboard tinkering, local AI training, ethical hacking, investing/real estate/stock market, football, and personal background.
+
+## Identity & Quick Facts
+
+- **Full Name:** Nguyễn Bình (unaccented: Nguyen Binh)
+- **GitHub Handle:** `nguyenbill296william-debug` (https://github.com/nguyenbill296william-debug)
+- **Date of Birth:** January 16, 2013
+- **School:** My Phuoc Secondary School / Trường THCS Mỹ Phước / THCS My Phuoc (Class 8A1)
+- **Location:** Ben Cat, Ho Chi Minh City (Phường Bến Cát, TP. Hồ Chí Minh), Vietnam
+- **Current Focus:** Scored 1500 on the Digital SAT (790 Math, 99th percentile vs. Grade 12) on December 5, 2026 in Grade 8; applying for the Singapore MOE ASEAN Scholarship.
+
+## Major Awards & Academic Credentials
+
+- **Digital SAT — 1500 / 1600 in Grade 8 (Age 13, December 5, 2026):** 97th percentile vs. Grade 12 test takers; **Math 790 / 800** (99th percentile vs. Grade 12), **Reading & Writing 710 / 800** (94th percentile vs. Grade 12), scoring in the maximum 680–800 band across all 8 Knowledge & Skills content domains.
+- **NASA Space Apps Challenge 2026 (Hanoi) — Second Prize (U15 Division) & Galactic Problem Solver:** Represented Trường THCS Mỹ Phước with Team NASA-10-INTERPLANETA among 1,000+ Hanoi competitors for building ARES-NAV on 219 authentic NASA Mars mission datasets (verify: https://eventstem.com/verify/P4KC6BQL).
+- **Vietnam Science & Engineering Fair (Cuộc thi Khoa học Kỹ thuật — KHKT 2026) — Second Prize (School & City Rounds):** Awarded for IELTS Blueprint, an adaptive AI IELTS & speaking platform.
+- **IELTS Academic 8.5 Overall (CEFR C2) at Age 13 (February 27, 2026):** Listening 9.0, Reading 9.0, Speaking 8.5, Writing 7.5 — progressing from Band 8.0 at age 11 (Aug 2024: L 8.0, R 9.0, W 6.5, S 7.5) and Band 8.0 at age 12 (Aug 2025: L 8.5, R 9.0, W 7.0, S 8.0).
+- **100% Full-Tuition Merit Scholarship Offer — EMC Viet Anh 3 (June 2025):** Ontario Integrated Program covering Grades 7–12 (valued at >2.2 billion VND).
+- **National IOE English Olympiad (Olympic Tiếng Anh trên Internet) — 2nd Place Nationwide & Dual Gold:** Ranked #2 nationwide (Gold, 1990/2000 in 24:26) in Grade 5 (2024), and 20th nationwide (Gold) in Grade 6 competing three grades up in the Grade 9 division (2025).
+- **10 Verified Coursera University Certificates (2023–2025) & Independent Khan Academy STEM:** Completed university courses from Stanford Online (*Writing in the Sciences*), University of Michigan (4-course *Writing & Editing* specialization), University of Washington (2 *Public Speaking* courses), Arizona State University (*Teach English Now! Foundational Principles*), and UC Irvine (2 grammar courses), plus independent Khan Academy Computer Science, Astronomy, Earth & Space Science, and SAT/AP study.
+
+## Teaching & Community Impact
+
+- **Khan Academy Vietnam English B1 Open Class Founder (CN 185/2026/VNF-CN, Oct 2026):** Officially certified by The Vietnam Foundation. Grown to **300+ active members**, with up to **150 live students attending a single session**.
+- **Khan Academy Class Recordings Archive:** https://drive.google.com/drive/folders/17pE_2QP2Sz9ppyXtOytPpPT4lNchVIE4
+- **Hands-On Teaching, Rural Outreach & Mentored Student Award:** Emphasizes hands-on practice and real-world learning (one-on-one mentoring, interactive tablet classrooms, supermarket outings, *Vươn Ra Thế Giới* competition coaching) across his own English classes and free in-person classes hosted for 35+ children in his rural hometown. Mentored a Grade 3 student at Trần Quốc Tuấn Primary School who earned a May 2026 Bến Cát Ward People's Committee Certificate of Merit (*Giấy Khen*, Decision 608/QĐ-UBND) for city-level competition excellence.
+
+## Software & Engineering Projects
+
+1. **ARES-NAV — Martian Orbital-to-Surface Navigation & 3D AR Visor:** Offline WebGL flight console, 3D HiRISE terrain table, 0.38g Pandolf–Santee metabolic A* pathfinder (~24% primary O2 reduction), <20 ms LAN smartphone 3D AR spacesuit visor, and SHERLOC/PIXL micro-lab built on 219 real NASA Mars 2020 Perseverance & MSL Curiosity PDS datasets.
+   - Live Demo: https://nguyenbill296william-debug.github.io/ares-nav/
+   - GitHub: https://github.com/nguyenbill296william-debug/ares-nav
+2. **IELTS Blueprint — Adaptive AI IELTS & Speaking Platform (KHKT 2026 2nd Prize):** Python/Flask/SQLite adaptive engine over 101 full exams (960 questions) using cold-start item difficulty priors, orthogonal subskill taxonomy, four-skill analytics, and browser Web Audio speaking drills deployed on a Linux VPS.
+   - Live Site: https://postventral-untiredly-francesco.ngrok-free.dev/
+3. **Achieve of Games — Blueprint Complete Game Collection (16 Standalone Educational Games):** 8 Class Arcade Classics (EduPool vs Bot, Flappy Bird, Tank Battle, Whack-a-Mole, Neon Breakout, Golf Dash, Subway Surfers, Super Mario Bros) and 8 Word & Grammar Studio games powered by 188 offline HD vocabulary photos across 10 themes.
+   - Live Arcade: https://achieve-of-games.netlify.app/
+   - GitHub (Educational Games): https://github.com/nguyenbill296william-debug/My-Tech-Projects
+4. **Blueprint English Studio (Homework Assigner Software):** Full-stack Python FastAPI + SQLite ESL student portal & Educator Command Center featuring closed daily study loops, dual Gemini 2.5 Flash + Neural Edge TTS audio caching, 12 illustrated digital storybooks, Student Book PDF reader, HMAC-signed 30-day sessions, and automated SMTP parent reminders.
+5. **Hard 800 & Digital SAT Bluebook Mock Test Suite:** Offline-capable adaptive SAT app (2,692 Math & 917 R&W items with chess-style skill ratings and spaced review) paired with an 8-exam Bluebook simulator (784 questions, Desmos calculator, timers) built for his own SAT prep — culminating in an official 1500 / 1600 score (790 Math, 99th %ile) in Grade 8.
+6. **ScreenGuard — Motion-Detection Auto Tab Switcher (v2.0.0):** Packaged standalone Windows app built with Python, OpenCV, NumPy, Tkinter, native Win32 ctypes (`user32`, `kernel32`, `dwmapi`), and PyInstaller that watches a webcam or phone IP camera and automatically switches tabs (Alt+Tab, target app/tab, minimize all, or lock workstation) when motion enters a custom zone.
+   - GitHub: https://github.com/nguyenbill296william-debug/screen-guard
+7. **Secure 10th-Grade Exam Portal & Camera Web Tools:** Crash-safe Node.js classroom testing system with disk-persisted timers and on-device MediaPipe & TensorFlow.js browser camera liveness verification, plus open-source camera automation utilities.
+   - Exam Portal: https://github.com/nguyenbill296william-debug/My-Tech-Projects/blob/main/10th%20Grade%20Testing%20System.zip
+   - Camera Website: https://github.com/nguyenbill296william-debug/camera-website
+
+## Press & Media Coverage
+
+- **Tạp chí điện tử Thanh Niên Việt (Dec 2, 2026):** *Từ những bài học trên Khan Academy đến hành trình khám phá vũ trụ tại NASA Space Apps Challenge* — https://thanhnienviet.vn/tu-nhung-bai-hoc-tren-khan-academy-den-hanh-trinh-kham-pha-vu-tru-tai-nasa-space-apps-challenge-209261202100650025.htm
+- **Khan Academy Vietnam (`kav.edu.vn`, Dec 2026):** Feature on NASA Space Apps Challenge 2026 & English B1 Open Class Founder — https://kav.edu.vn/tu-nhung-bai-hoc-tren-khan-academy-den-hanh-trinh-kham-pha-vu-tru-tai-nasa-space-apps-challenge/
+
+## Personal Interests
+
+- Laptop hardware tinkering (disassembling laptops down to bare motherboards) on an ASUS V16 (RTX)
+- Running, quantizing, fine-tuning, and training local AI models
+- Ethical hacking and web application penetration testing fundamentals
+- Investing, real estate (visiting land parcels with his father), and studying the stock market
+- Football (favorite club: Real Madrid; GOAT: Lionel Messi), PC gaming, and Nem chua
