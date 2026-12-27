@@ -43,6 +43,7 @@ body {
   font-family: var(--sans);
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
 }
 
@@ -131,28 +132,93 @@ a:focus-visible, button:focus-visible {
   transform: scaleX(0);
   z-index: 200;
   pointer-events: none;
+  transition: transform 0.14s ease-out;
 }
 
-/* Smooth entrance choreography (enabled progressively via .js-anim on html) */
-html.js-anim [data-reveal] {
+/* Entrance choreography. .is-settled is added once an element has arrived, which hands
+   its transform and transition back to its own hover styles. */
+html.js-anim [data-reveal]:not(.is-settled) {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transform: translateY(26px);
+  transition: opacity 0.7s ease-out, transform 0.85s var(--ease);
   transition-delay: var(--delay, 0ms);
 }
 
-html.js-anim [data-reveal].is-visible {
+html.js-anim [data-reveal].is-visible:not(.is-settled) {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* Page openers arrive line by line instead of as one block */
+html.js-anim .hero-grid > div[data-reveal]:not(.is-settled),
+html.js-anim .page-head > .wrap[data-reveal]:not(.is-settled) {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-anim .hero-grid > div[data-reveal]:not(.is-settled) > *,
+html.js-anim .page-head > .wrap[data-reveal]:not(.is-settled) > * {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+html.js-anim .hero-grid > div[data-reveal].is-visible:not(.is-settled) > *,
+html.js-anim .page-head > .wrap[data-reveal].is-visible:not(.is-settled) > * {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease-out, transform 0.8s var(--ease);
+}
+
+html.js-anim .hero-grid > div[data-reveal]:not(.is-settled) > :nth-child(2),
+html.js-anim .page-head > .wrap[data-reveal]:not(.is-settled) > :nth-child(2) { transition-delay: 70ms !important; }
+html.js-anim .hero-grid > div[data-reveal]:not(.is-settled) > :nth-child(3),
+html.js-anim .page-head > .wrap[data-reveal]:not(.is-settled) > :nth-child(3) { transition-delay: 150ms !important; }
+html.js-anim .hero-grid > div[data-reveal]:not(.is-settled) > :nth-child(n + 4),
+html.js-anim .page-head > .wrap[data-reveal]:not(.is-settled) > :nth-child(n + 4) { transition-delay: 230ms !important; }
+
+/* Photos ease back into their frame as they arrive */
+html.js-anim [data-reveal]:not(.is-visible) :is(.photo-frame, .impact-photo-frame, .build-media, .media-box) img {
+  transform: scale(1.07);
+}
+
+html.js-anim [data-reveal].is-visible:not(.is-settled) :is(.photo-frame, .impact-photo-frame, .build-media, .media-box) img {
+  transition: transform 1.15s var(--ease);
+}
+
+img.is-loading { opacity: 0; }
+
+/* Moving between pages: content cross-fades, the header stays put, the nav underline glides */
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+.site-nav a[aria-current="page"]::after { view-transition-name: nav-underline; }
+
+::view-transition-old(root) {
+  animation: pageOut 0.16s ease-out both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: pageIn 0.34s ease-out both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(nav-underline) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pageOut { to { opacity: 0; } }
+@keyframes pageIn { from { opacity: 0; } }
+
+@media print {
+  html.js-anim [data-reveal],
+  html.js-anim [data-reveal] > * { opacity: 1 !important; transform: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
-  html.js-anim [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
   .pulse-dot::after { animation: none !important; }
 }
 
@@ -166,6 +232,11 @@ html.js-anim [data-reveal].is-visible {
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+/* On touch screens a tap leaves :hover stuck on, so cards don't lift there */
+@media (hover: none) {
+  :is(.build-card, .glance-card, .press-item, .cert-card, .figure-clean, .fact-item):hover { transform: none; }
 }
 
 .site-header.is-scrolled {
@@ -407,7 +478,8 @@ html.js-anim [data-reveal].is-visible {
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.09s;
 }
 
 .btn-outline {
@@ -426,7 +498,8 @@ html.js-anim [data-reveal].is-visible {
 }
 
 .btn-outline:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.09s;
 }
 
 .btn-primary .arr,
@@ -482,6 +555,8 @@ html.js-anim [data-reveal].is-visible {
 .portrait-stage {
   position: relative;
   border-radius: 14px;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.45s var(--ease);
 }
 
 .portrait-stage::before {
@@ -496,7 +571,7 @@ html.js-anim [data-reveal].is-visible {
 }
 
 .portrait-stage:hover::before {
-  transform: translate(4px, 4px);
+  transform: translate(calc(4px + var(--shift-x, 0px)), calc(4px + var(--shift-y, 0px)));
 }
 
 .portrait-frame {
@@ -514,11 +589,125 @@ html.js-anim [data-reveal].is-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 38%;
+  object-position: var(--pos, 54% 38%);
   transition: transform 0.6s var(--ease);
 }
 
-.portrait-stage:hover .portrait-frame img {
+/* Slideshow: the new photo fades in on top of the old one while drifting slowly closer */
+[data-slideshow] .portrait-frame img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 2.4s ease-in 0.9s;
+}
+
+[data-slideshow] .portrait-frame img.is-prev {
+  z-index: 1;
+  opacity: 1;
+}
+
+[data-slideshow] .portrait-frame img.is-active {
+  z-index: 2;
+  opacity: 1;
+}
+
+[data-slideshow].is-ready .portrait-frame img.is-active {
+  transform: scale(1.05);
+  transition: opacity 0.9s ease, transform 6.5s linear;
+}
+
+[data-slideshow] .portrait-stage {
+  touch-action: pan-y;
+}
+
+.slide-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.slide-dot {
+  flex: 1;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.slide-track {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-dark);
+  overflow: hidden;
+  transition: background-color 0.18s ease;
+}
+
+.slide-dot:hover .slide-track { background: var(--ink-3); }
+
+.slide-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* The filling bar is also the timer: main.js moves on when this animation ends */
+.slide-dot.is-active .slide-fill { animation: slideFill var(--slide-ms, 4500ms) linear forwards; }
+
+[data-slideshow].is-held .slide-fill,
+[data-slideshow].is-paused .slide-fill { animation-play-state: paused; }
+
+@keyframes slideFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.slide-toggle {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.slide-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.slide-toggle svg { width: 10px; height: 10px; fill: currentColor; }
+.slide-toggle .icon-play,
+.is-paused .slide-toggle .icon-pause { display: none; }
+.is-paused .slide-toggle .icon-play { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slideshow] .portrait-frame img,
+  [data-slideshow].is-ready .portrait-frame img.is-active { transition: none; transform: none; }
+  .slide-dot.is-active .slide-fill { animation: none; transform: none; }
+  .slide-toggle { display: none; }
+}
+
+.hero-portrait:not([data-slideshow]) .portrait-stage:hover img {
   transform: scale(1.03);
 }
 
@@ -530,6 +719,8 @@ html.js-anim [data-reveal].is-visible {
   font-size: 0.74rem;
   color: var(--ink-3);
 }
+
+.hero-portrait .slide-controls + figcaption { margin-top: 6px; }
 
 /* At-a-Glance Impact Strip */
 .stats-strip {
@@ -908,7 +1099,7 @@ html.js-anim [data-reveal].is-visible {
   height: 2.5px;
   background: var(--accent);
   border-radius: 2px;
-  transition: transform 0.32s var(--ease), width 0.32s var(--ease);
+  transition: transform 0.42s var(--ease), width 0.42s var(--ease);
   pointer-events: none;
 }
 
@@ -918,6 +1109,7 @@ html.js-anim [data-reveal].is-visible {
   border-bottom: 2.5px solid transparent;
   padding: 12px 2px;
   margin-bottom: -1px;
+  text-align: left;
   font-family: var(--sans);
   font-size: 0.91rem;
   font-weight: 500;
@@ -954,12 +1146,6 @@ html.js-anim [data-reveal].is-visible {
   padding-bottom: 74px;
   margin-bottom: 74px;
   border-bottom: 1px solid var(--line);
-  animation: fadeSlideIn 0.36s var(--ease);
-}
-
-@keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .project-entry:last-child {
@@ -1299,8 +1485,9 @@ html.js-anim [data-reveal].is-visible {
   padding: 0;
   box-shadow: 0 1px 3px rgba(20, 20, 19, 0.06), 0 6px 22px rgba(20, 20, 19, 0.05);
   transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-  animation: fadeSlideIn 0.34s var(--ease);
 }
+
+.cert-card:active { transform: scale(0.98); }
 
 .cert-card.is-hidden { display: none; }
 
@@ -1379,18 +1566,21 @@ dialog.lightbox {
   background: var(--bg);
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.3);
   overflow: hidden;
-  animation: modalIn 0.26s var(--ease);
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.96) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  overscroll-behavior: contain;
 }
 
 dialog.lightbox::backdrop {
   background: rgba(20, 20, 19, 0.64);
   backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
 }
+
+dialog.lightbox.is-closing::backdrop {
+  animation: fadeOut 0.24s ease-in forwards;
+}
+
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
 
 .lb-bar {
   display: flex;

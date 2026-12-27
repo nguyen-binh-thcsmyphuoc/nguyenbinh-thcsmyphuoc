@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');</script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -307,7 +308,52 @@
             </div>
           </div>
 
-          <div class="two-col">
+          <div class="media-pair">
+            <figure class="figure-clean" data-zoom="./images/exam-portal-dashboard.jpg" data-title="Secure Exam Portal &mdash; Host dashboard during a live test (sample students)">
+              <div class="media-box">
+                <img src="./images/exam-portal-dashboard.jpg" alt="Secure Exam Portal host dashboard listing students with their strikes, status, camera state and time left" loading="lazy" />
+              </div>
+              <figcaption>Host dashboard during a live test, shown with sample students. Clicking a name opens that student&rsquo;s violations and strike controls.</figcaption>
+            </figure>
+            <figure class="figure-clean" data-zoom="./images/exam-portal-device-check.jpg" data-title="Secure Exam Portal &mdash; Device check students run before test day">
+              <div class="media-box">
+                <img src="./images/exam-portal-device-check.jpg" alt="Secure Exam Portal device check page testing browser, display, camera, camera AI and computer speed" loading="lazy" />
+              </div>
+              <figcaption>Device check students run before test day. It also saves the camera AI in their browser, so the real test starts faster.</figcaption>
+            </figure>
+          </div>
+
+          <div class="asym-grid">
+            <div class="narrative-stack">
+              <div class="detail-block">
+                <h3>The Problem</h3>
+                <p>A Google Form can&rsquo;t tell when a student switches tabs or picks up a phone. The portal wraps the Form in a supervised exam: students sign in, pass a camera check, and go fullscreen, and the test hides itself the moment they leave the window.</p>
+              </div>
+              <div class="detail-block">
+                <h3>Spotting Phones With Fewer False Alarms</h3>
+                <p>Two AI models run on the student&rsquo;s own computer, so no camera frame goes to an outside AI service. MediaPipe counts faces while COCO-SSD (MobileNet-v2) looks for phones every <strong>700 ms</strong>, switching between the full camera frame and four rotating close-ups so small phones still show up. It follows even weak hints, down to 12% confidence, but only reports a phone once evidence builds up over several frames.</p>
+              </div>
+              <div class="detail-block">
+                <h3>Making the Camera Hard to Fake</h3>
+                <p>Before the exam opens, students move their face to the center, to each side in a <strong>random order</strong>, then back to the center, so a frozen image or looped video is much harder to use. Virtual cameras such as OBS and ManyCam are blocked by name, and the downloaded phone-detection model must match its SHA-256 fingerprint before it runs.</p>
+              </div>
+            </div>
+            <aside class="detail-block spec-panel" aria-label="Exam Portal Specs">
+              <h3>Portal Specs (v3.1.0)</h3>
+              <ul class="clean-ul">
+                <li><strong>1,000</strong> participants per session at most</li>
+                <li><strong>17</strong> types of violation, with a limit of <strong>5 strikes</strong></li>
+                <li><strong>5 to 600 minute</strong> exams, timed by the server</li>
+                <li>Sign in with a class roster, or just a name in Open Community Mode</li>
+                <li>On-screen pencil, eraser and colors for working out answers</li>
+                <li>Works in Chrome, Edge and Safari on Windows and macOS</li>
+                <li>One-click Windows launcher that restarts the server if it crashes</li>
+              </ul>
+              <p class="spec-line">Node.js &middot; Express &middot; MediaPipe Vision &middot; TensorFlow.js &middot; WebRTC</p>
+            </aside>
+          </div>
+
+          <div class="two-col" style="margin-top: 40px;">
             <div class="detail-block">
               <h3>Crash-Safe Classroom Proctoring</h3>
               <p>Flushes student rosters, violation logs, and server-authoritative countdown timers to disk every few seconds so network drops or server restarts never interrupt an exam. Runs local face &amp; phone detection (COCO-SSD) plus randomized liveness checks directly in the browser using <strong>MediaPipe</strong> and <strong>TensorFlow.js</strong>.</p>
@@ -316,7 +362,16 @@
             <div class="detail-block">
               <h3>Pre-Exam Check &amp; Open-Source Camera Utilities</h3>
               <p>Includes live host monitoring, a dedicated pre-exam camera/microphone check screen, CSV &amp; JSON result archiving, and companion Node.js browser camera and AutoHotkey automation tools shared openly on GitHub.</p>
-              <p class="spec-line">Node.js &middot; Express &middot; MediaPipe Vision &middot; TensorFlow.js &middot; WebRTC</p>
+            </div>
+
+            <div class="detail-block">
+              <h3>Fair Strikes, Decided by the Teacher</h3>
+              <p>Strikes are counted on the server, so students can&rsquo;t reset them by reloading. Teachers can open any student to see each violation and its time, remove a false strike, or bring someone back with extra minutes. A web page can&rsquo;t see everything, so the dashboard reminds teachers to review AI alerts before acting on them.</p>
+            </div>
+
+            <div class="detail-block">
+              <h3>Running a Big Test From One Laptop</h3>
+              <p>The 68 MB camera AI loads from Google&rsquo;s public model server, with the laptop as backup. Live video goes straight from the selected student to the teacher over <strong>WebRTC</strong>, and everyone else checks in quietly. A built-in load test can simulate up to 1,000 students before the real day.</p>
             </div>
           </div>
         </article>
@@ -339,6 +394,6 @@
     </div>
   </footer>
 
-  <script src="./main.js"></script>
+  <script src="./main.js" onerror="document.documentElement.classList.remove('js-anim')"></script>
 </body>
 </html>

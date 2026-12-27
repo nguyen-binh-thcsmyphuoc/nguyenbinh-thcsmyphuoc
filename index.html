@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-anim');</script>
   <link rel="stylesheet" href="./styles.css" />
 
   <!-- Schema.org JSON-LD Structured Data -->
@@ -183,10 +184,14 @@
             </div>
           </div>
 
-          <figure class="hero-portrait" data-reveal data-delay="120">
+          <!-- Photo slideshow: to add a photo, copy one <img> line below. --pos picks which part of the photo stays in frame. -->
+          <figure class="hero-portrait" data-slideshow data-interval="4500" data-reveal data-delay="120">
             <div class="portrait-stage" data-zoom="./images/nguyen-binh-portrait.jpg" data-title="Nguyễn Bình (13) — Class 8A1, My Phuoc Secondary School (Trường THCS Mỹ Phước)">
               <div class="portrait-frame">
-                <img src="./images/nguyen-binh-portrait.jpg" alt="Portrait of Nguyễn Bình, Grade 8 student at My Phuoc Secondary School (Trường THCS Mỹ Phước)" width="1024" height="576" />
+                <img class="is-active" src="./images/nguyen-binh-portrait.jpg" alt="Portrait of Nguyễn Bình, Grade 8 student at My Phuoc Secondary School (Trường THCS Mỹ Phước)" width="1024" height="576" />
+                <img src="./images/nguyen-binh-portrait-2.jpg" alt="Nguyễn Bình looking at the camera through a frame made with his fingers" width="1280" height="718" style="--pos: 46% 50%;" loading="lazy" />
+                <img src="./images/nguyen-binh-portrait-3.jpg" alt="Nguyễn Bình in his school uniform holding up a sideways peace sign" width="1280" height="720" style="--pos: 32% 50%;" loading="lazy" />
+                <img src="./images/nguyen-binh-portrait-4.jpg" alt="Nguyễn Bình shading his eyes with one hand in front of a whiteboard of math" width="1280" height="720" style="--pos: 36% 50%;" loading="lazy" />
               </div>
             </div>
             <figcaption>Nguyễn Bình (13) &middot; Class 8A1, THCS Mỹ Phước</figcaption>
@@ -486,6 +491,6 @@
     </div>
   </footer>
 
-  <script src="./main.js"></script>
+  <script src="./main.js" onerror="document.documentElement.classList.remove('js-anim')"></script>
 </body>
 </html>
